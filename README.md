@@ -1,20 +1,20 @@
 # Catalyst Deployer
 
-> **Catalyst**: High-performance PowerShell deployment template with rich GUI, intelligent logging, and Intune-ready configuration.
+> **Catalyst**: Lean, powerful PowerShell deployment template with native Windows GUI, colored logging, and enterprise-ready Intune/SCCM integration.
 
-A professional-grade PowerShell framework for creating sophisticated installer/uninstaller solutions. Catalyst simplifies enterprise software deployment with native Windows Forms GUI, advanced logging, and seamless Intune integration.
+A production-ready PowerShell installer/uninstaller framework for enterprise deployments. Catalyst delivers professional-grade functionality in ~280 lines with dark-themed native Windows Forms GUI, comprehensive logging, and seamless MDM platform support.
 
 ## 🌟 Features
 
-- **Rich GUI Interface** - Native Windows Forms with styled buttons and visual feedback
-- **Dual Mode Operation** - Support for both interactive GUI and silent deployment
-- **Advanced Logging** - Comprehensive logging with timestamped entries and log rotation
-- **Flexible Uninstall** - Multiple uninstall methods (GUID, MSI, Program Name, Custom)
-- **Driver Support** - Built-in driver installation capabilities
-- **MDM Platform Support** - Optimized for Microsoft Intune, SCCM, and other deployment solutions
-- **Administrator Enforcement** - Automatic elevation checks
-- **Error Handling** - Robust error management with user-friendly messages
-- **Universal Compatibility** - Works with any installer executable or MSI package
+- **Compact Design** - Professional functionality in ~280 lines
+- **Dark-Themed GUI** - Native Windows Forms with Azure blue accents and modern styling
+- **Dual Mode** - Interactive GUI and silent (automated) deployment modes
+- **Colored Logging** - Real-time log display with severity levels (Info, Warning, Error, Success)
+- **Multiple Uninstall Methods** - GUID, MSI, Program Name, or Custom uninstall support
+- **MDM Ready** - Optimized for Microsoft Intune, SCCM, and modern deployment platforms
+- **Administrator Enforcement** - Requires elevation with automatic checks
+- **Rich Error Handling** - User-friendly error messages with detailed logging
+- **Universal Compatibility** - Works with any EXE, MSI, or custom installer
 
 ## 📋 Requirements
 
@@ -55,15 +55,16 @@ All settings are managed through the `$Config` hashtable at the top of `install.
 
 ```powershell
 $Config = @{
-    AppName                = "Your Application Name"
-    AppVersion            = "1.0.0"
-    AppVendor             = "Your Company"
-    SetupFileName         = "setup.exe"
-    SetupParameters       = "/s"
-    RequiresReboot        = $false
-    EnableGUI             = $true
-    AlwaysOnTop           = $true
-    EstimatedInstallMinutes = 10
+    AppName             = "Your Application Name"
+    AppVersion          = "1.0.0"
+    AppVendor           = "Your Company"
+    SetupFileName       = "setup.exe"
+    SetupParameters     = "/s /norestart"
+    UninstallMethod     = "GUID"
+    UninstallGUID       = "{GUID-HERE}"
+    RequiresReboot      = $false
+    EnableGUI           = $true
+    AlwaysOnTop         = $true
 }
 ```
 

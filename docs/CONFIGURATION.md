@@ -1,6 +1,6 @@
 # Configuration Guide
 
-Detailed configuration reference for Catalyst Deployer.
+Comprehensive configuration reference for Catalyst Deployer v5.4.0
 
 ## Configuration Hashtable
 
