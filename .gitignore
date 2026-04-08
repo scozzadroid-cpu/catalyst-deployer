@@ -1,0 +1,105 @@
+# Logs
+*.log
+Installation.log
+Uninstallation.log
+*.tmp
+*.temp
+
+# Temporary files
+$RECYCLE.BIN/
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.sublime-project
+.sublime-workspace
+
+# PowerShell
+*.ps1~
+*.psm1~
+*.psd1~
+*.psc1
+.PSScriptAnalyzerSettings.psd1
+
+# OS specific
+.AppleDouble
+.LSOverride
+._*
+
+# Build/Output
+build/
+dist/
+*.dll
+*.exe
+*.msi
+
+# Package files
+setup.exe
+setup.msi
+*.iso
+*.zip
+*.rar
+*.7z
+*.tar.gz
+
+# Credentials and secrets
+.env
+secrets.*
+credentials.*
+*.secret
+*.key
+apikey.txt
+
+# Driver files (if not needed in repo)
+*.inf
+*.sys
+*.cat
+
+# IDE settings
+.vs/
+.vscode/
+.idea/
+*.user
+*.sln.iml
+
+# Node (if using any tools)
+node_modules/
+package-lock.json
+
+# Python (if using any tools)
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+
+# Backup files
+*_backup.*
+*_old.*
+*_bak.*
+*.backup
+*.orig
+
+# Draft/Reference files
+draft/
+reference/
+todo.txt
+notes.txt
+
+# Test artifacts
+test-results/
+coverage/
+
+# Vendor/Dependencies
+vendor/
+.bundle/
+
+# Cache files
+.cache/
+.tmp/
