@@ -261,11 +261,13 @@ function New-StyledButton {
     $button.Location = $Location
     $button.Size = $Size
     $button.FlatStyle = [System.Windows.Forms.FlatStyle]::Flat
-    $button.FlatAppearance.BorderSize = 0
-    $button.BackColor = [System.Drawing.Color]::FromArgb(220, 220, 220)
-    $button.ForeColor = [System.Drawing.Color]::Black
-    $button.FlatAppearance.MouseOverBackColor = [System.Drawing.Color]::FromArgb(200, 200, 200)
-    $button.FlatAppearance.MouseDownBackColor = [System.Drawing.Color]::FromArgb(180, 180, 180)
+    $button.FlatAppearance.BorderSize = 1
+    $button.BackColor = [System.Drawing.Color]::FromArgb(0, 120, 215)      # PowerShell Azure Blue
+    $button.ForeColor = [System.Drawing.Color]::White
+    $button.FlatAppearance.BorderColor = [System.Drawing.Color]::FromArgb(0, 100, 200)
+    $button.FlatAppearance.MouseOverBackColor = [System.Drawing.Color]::FromArgb(0, 140, 240)
+    $button.FlatAppearance.MouseDownBackColor = [System.Drawing.Color]::FromArgb(0, 80, 180)
+    $button.Font = New-Object System.Drawing.Font("Segoe UI", 10, [System.Drawing.FontStyle]::Bold)
     $button.Add_Click($ClickAction)
     return $button
 }
@@ -464,7 +466,8 @@ function New-MainForm {
     $form.MaximizeBox = $false
     $form.MinimizeBox = $false
     $form.TopMost = $Config.AlwaysOnTop
-    $form.BackColor = [System.Drawing.Color]::FromArgb(245, 245, 245)
+    $form.BackColor = [System.Drawing.Color]::FromArgb(25, 25, 25)          # Dark background
+    $form.ForeColor = [System.Drawing.Color]::White
 
     # Logo panel (optional)
     if (-not [string]::IsNullOrEmpty($Config.LogoFileName)) {
@@ -474,7 +477,7 @@ function New-MainForm {
                 $logoPanel = New-Object System.Windows.Forms.Panel
                 $logoPanel.Size = New-Object System.Drawing.Size(700, 100)
                 $logoPanel.Location = New-Object System.Drawing.Point(0, 0)
-                $logoPanel.BackColor = [System.Drawing.Color]::White
+                $logoPanel.BackColor = [System.Drawing.Color]::FromArgb(40, 40, 40)
 
                 $logoImage = New-Object System.Windows.Forms.PictureBox
                 $logoImage.Image = [System.Drawing.Image]::FromFile($logoPath)
@@ -500,7 +503,8 @@ function New-MainForm {
     # Log text box
     $Script:LogTextBox = New-Object System.Windows.Forms.RichTextBox
     $Script:LogTextBox.Size = New-Object System.Drawing.Size(670, 250)
-    $Script:LogTextBox.Location = New-Object System.Drawing.Point(15, 10 + $logoHeight)
+    $logBoxY = [int](10 + $logoHeight)
+    $Script:LogTextBox.Location = New-Object System.Drawing.Point(15, $logBoxY)
     $Script:LogTextBox.BackColor = [System.Drawing.Color]::FromArgb(30, 30, 30)
     $Script:LogTextBox.ForeColor = [System.Drawing.Color]::White
     $Script:LogTextBox.Font = New-Object System.Drawing.Font("Consolas", 9)
@@ -509,33 +513,39 @@ function New-MainForm {
     $form.Controls.Add($Script:LogTextBox)
 
     # Progress bar
+    $progressBarY = [int](270 + $logoHeight)
     $Script:ProgressBar = New-Object System.Windows.Forms.ProgressBar
     $Script:ProgressBar.Size = New-Object System.Drawing.Size(670, 25)
-    $Script:ProgressBar.Location = New-Object System.Drawing.Point(15, 270 + $logoHeight)
+    $Script:ProgressBar.Location = New-Object System.Drawing.Point(15, $progressBarY)
     $Script:ProgressBar.Minimum = 0
     $Script:ProgressBar.Maximum = 100
     $Script:ProgressBar.Style = [System.Windows.Forms.ProgressBarStyle]::Continuous
     $form.Controls.Add($Script:ProgressBar)
 
     # Status label
+    $statusLabelY = [int](300 + $logoHeight)
     $Script:StatusLabel = New-Object System.Windows.Forms.Label
     $Script:StatusLabel.Size = New-Object System.Drawing.Size(670, 20)
-    $Script:StatusLabel.Location = New-Object System.Drawing.Point(15, 300 + $logoHeight)
+    $Script:StatusLabel.Location = New-Object System.Drawing.Point(15, $statusLabelY)
     $Script:StatusLabel.Text = "Ready"
     $Script:StatusLabel.Font = New-Object System.Drawing.Font("Segoe UI", 9)
+    $Script:StatusLabel.BackColor = [System.Drawing.Color]::FromArgb(25, 25, 25)
+    $Script:StatusLabel.ForeColor = [System.Drawing.Color]::FromArgb(173, 216, 230)  # Light blue
     $form.Controls.Add($Script:StatusLabel)
 
     # Action button
+    $actionButtonY = [int](330 + $logoHeight)
     $Script:ActionButton = New-StyledButton -Text $Config.ActionButtonText `
-        -Location (New-Object System.Drawing.Point(15, 330 + $logoHeight)) `
+        -Location (New-Object System.Drawing.Point(15, $actionButtonY)) `
         -Size (New-Object System.Drawing.Size(320, 40)) `
         -ClickAction $(if ($Uninstall) { ${function:Uninstall-Software} } else { ${function:Install-Software} })
     $form.Controls.Add($Script:ActionButton)
 
     # Guide button (optional)
     if ($Config.EnableGuideButton -and -not $Uninstall) {
+        $guideButtonY = [int](330 + $logoHeight)
         $guideButton = New-StyledButton -Text $Config.GuideButtonText `
-            -Location (New-Object System.Drawing.Point(365, 330 + $logoHeight)) `
+            -Location (New-Object System.Drawing.Point(365, $guideButtonY)) `
             -Size (New-Object System.Drawing.Size(320, 40)) `
             -ClickAction ${function:Open-Guide}
         $form.Controls.Add($guideButton)
@@ -543,8 +553,9 @@ function New-MainForm {
 
     # Close button
     if ($Config.ShowCloseButton) {
+        $closeButtonY = [int](380 + $logoHeight)
         $Script:CloseButton = New-StyledButton -Text "Close" `
-            -Location (New-Object System.Drawing.Point(15, 380 + $logoHeight)) `
+            -Location (New-Object System.Drawing.Point(15, $closeButtonY)) `
             -Size (New-Object System.Drawing.Size(670, 40)) `
             -ClickAction { $form.Close() }
         $form.Controls.Add($Script:CloseButton)
